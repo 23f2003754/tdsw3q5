@@ -1,0 +1,14 @@
+name: CI  # This is the workflow's display name
+
+on:
+  push:     # Runs automatically on code pushes
+    branches: [ main ]  # Or whatever your main branch is
+  workflow_dispatch:  # Lets you manually trigger it for testing
+
+jobs:
+  test:
+    runs-on: ubuntu-latest  # Free virtual machine to run on
+    steps:
+      - uses: actions/checkout@v4  # Grabs your code
+      - name: Run a test
+        run: echo "Hello, workflow works!"  # Simple command that always passes
